@@ -120,6 +120,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -.02
 .vids.row3 { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 880px; margin-inline: auto; }
 .vids.row1 { grid-template-columns: minmax(0, 270px); justify-content: center; }
 .vids.row5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.vids.row3x2 { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 880px; margin-inline: auto; }
 .vids.row2 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 580px; margin-inline: auto; }
 /* Filled in the page's own app color (--cta: the accent, or a darker shade of it
    where white text on the accent falls below 4.5:1, e.g. SeaPulse). BeachPulse uses
@@ -230,7 +231,7 @@ footer a { color: var(--on-dark-2); }
 @media (max-width: 760px) { .getband-in { grid-template-columns: auto 1fr; } .getband .get { grid-column: 1 / -1; } }
 
 @media (max-width: 900px) {
-  .grid4, .legal, .vids, .vids.row5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid4, .legal, .vids, .vids.row5, .vids.row3x2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .apphero-in { grid-template-columns: 1fr; }
   .prowrap { grid-template-columns: 1fr; }
   .prophone { max-width: 260px; margin: 0 auto; }
