@@ -28,15 +28,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>MagiPulse · Walt Disney World wait times and alerts</title>
-  <meta name="description" content="MagiPulse shows live wait times for all four Walt Disney World parks, alerts you when a broken-down ride reopens, tracks Lightning Lane sell-outs and plans your day around the weather.">
+  <title>MagiPulse · Walt Disney World park companion: wait times, alerts and plans</title>
+  <meta name="description" content="MagiPulse is a park companion for Walt Disney World: live wait times for all four parks, an alert the moment a broken-down ride reopens, a day plan built around the weather forecast, and answers to your questions in plain English.">
   <meta name="apple-itunes-app" content="app-id=6781875368">
   <link rel="icon" type="image/png" href="../assets/img/icon-magipulse.png">
   <link rel="apple-touch-icon" href="../assets/img/icon-magipulse.png">
   <link rel="stylesheet" href="../assets/site.css?v=18">
   <meta property="og:type" content="website">
   <meta property="og:title" content="MagiPulse: Walt Disney World wait times and alerts">
-  <meta property="og:description" content="Live waits, an alert the moment a ride reopens, Lightning Lane sell-out times and a day plan that works around the weather.">
+  <meta property="og:description" content="A park companion for Walt Disney World: live waits, an alert the moment a ride reopens, a day plan built around the weather, and plain-English answers.">
   <meta property="og:image" content="https://pulsefamily.app/assets/img/share-magipulse.jpg">
   <meta property="og:url" content="https://pulsefamily.app/magipulse/">
   <meta name="twitter:card" content="summary_large_image">
@@ -62,8 +62,8 @@
     <div class="wrap apphero-in">
       <div>
         <div class="appname"><img src="../assets/img/icon-magipulse.png" alt="" width="60" height="60"><span>MagiPulse</span></div>
-        <h1>Spend less time checking. More time enjoying.</h1>
-        <p>Knowing a ride's wait right now is useful. Knowing what it will be at 3 p.m. is what lets you plan. MagiPulse forecasts every ride hour by hour and builds your day around it: live waits for all four Walt Disney World parks, an alert the moment a broken-down ride reopens, Lightning Lane sell-out times, and a plan that works around the weather.</p>
+        <h1>A park companion for your whole Disney day.</h1>
+        <p>Knowing a ride's wait right now is useful. Knowing what it will be at 3 p.m., and what the weather will do, is what lets you plan. MagiPulse builds your day around both, then stays with you through it: live waits for all four Walt Disney World parks, an alert the moment a broken-down ride reopens, an indoor pick when rain moves in, and plain-English answers whenever you ask. Spend less time checking and more time enjoying.</p>
         <div class="get">
           <a class="badge" href="https://apps.apple.com/app/id6781875368"><img src="../assets/img/app-store-badge.svg" alt="Download on the App Store" width="156" height="52"></a>
           <div class="qr"><img src="../assets/img/qr-magipulse.svg" alt="QR code for MagiPulse on the App Store" width="84" height="84"><span>On a computer? Scan with your iPhone camera to get the app.</span></div>
@@ -104,7 +104,7 @@
         <div>
           <span class="newpill">New</span>
           <h2>Ask MagiPulse</h2>
-          <p class="sub">Ask about waits, the weather or your plan in plain English. Type it, or tap the mic and just ask. Answers come from the same live data as the rest of the app, and each one shows when it was checked.</p>
+          <p class="sub">The part of your park companion you can talk to. Ask about waits, the weather or your plan in plain English. Type it, or tap the mic and just ask. Answers come from the same live data as the rest of the app, and each one shows when it was checked.</p>
           <ul class="asklist">
             <li><q>What's the shortest wait at Magic Kingdom right now?</q><span>Live waits, free</span></li>
             <li><q>Is Seven Dwarfs Mine Train going to get worse?</q><span>Forecasts, with Pro</span></li>
@@ -198,7 +198,36 @@
       </div>
     </section>
 
-    <section class="light" id="forecasts">
+    <!-- Weather, from forecast to warning. EVERY CLAIM CHECKED 2026-12-15 against
+         the shipped app (1.10.x):
+           - Planner: utils/weatherBias.js + data/queueExposure.js (WDW only) —
+             heat (feels-like >= 100F for 3+ h) and storm (precip >= 60% + WMO >= 80
+             for 2+ h) windows; outdoor queues ordered away from them; time-specific
+             chips; default ON (Settings > Itinerary > Weather-smart scheduling).
+           - Do next: utils/nextBestAction.js weatherCost, arrival-aware;
+             copy "Indoor pick — good call with rain likely around 3 PM".
+           - Swap when a planned ride goes down: utils/miniPlan.js ranks swaps via
+             the same weather-aware engine. It does NOT re-plan for weather.
+           - Storm line: park dashboard reads weather_nowcast 'approaching' only.
+           - NWS: verbatim watches/warnings/advisories; suggestions pause under a
+             WARNING and 30 min after; cleared/cancelled notices.
+         ⚠️ Do NOT add the "Weather hold" dashboard copy until a build with it is
+         released (it was in review 2026-12-15). -->
+    <section class="light" id="weather">
+      <div class="wrap">
+        <h2>When the weather turns, the plan turns with it.</h2>
+        <p class="sub">A Florida afternoon storm can undo a well-planned day. MagiPulse plans for the forecast the night before, then keeps watching the sky while you're in the park.</p>
+        <div class="feats">
+          <div class="feat"><h3>A plan built around the forecast</h3><p>The planner reads the hourly forecast for your park day. Outdoor queues go before the heat peaks or the storms arrive, and indoor rides fill those hours. Each ride says why it was placed there, like &ldquo;Do before 12 PM &mdash; 106&deg;F peak, partial shade.&rdquo;</p></div>
+          <div class="feat"><h3>Indoor picks when rain moves in</h3><p>When the forecast shows rain, Do next favors rides with indoor queues, timed to when you'd actually reach the line. On the park dashboard, a line appears when radar shows a storm closing in on the park.</p></div>
+          <div class="feat"><h3>A new option when the plan breaks</h3><p>If a ride on your plan goes down, MagiPulse suggests a swap, weighing the wait, the walk and the weather. Your plan stays yours: nothing changes until you say so.</p></div>
+          <div class="feat"><h3>Official warnings, word for word</h3><p>National Weather Service watches and warnings appear exactly as issued, with the forecaster's own instructions. During a warning, suggestions pause, and they stay paused for 30 minutes after it ends. When it ends, you're told whether it expired or was canceled.</p></div>
+        </div>
+        <p class="note">Weather-smart planning is on by default and can be turned off in Settings. The free app includes your first day plan, Do next and the weather warnings; Pro adds the full planner and swap suggestions.</p>
+      </div>
+    </section>
+
+    <section class="white" id="forecasts">
       <div class="wrap">
         <h2>How close are the forecasts?</h2>
         <p class="sub">Every ride's wait is forecast hour by hour, by models trained nightly on months of recorded waits and the day's weather. Each forecast is checked against the real wait the next morning.</p>
@@ -239,7 +268,7 @@
       </div>
     </section>
 
-    <section class="white" id="videos">
+    <section class="light" id="videos">
       <div class="wrap">
         <h2>See it in action</h2>
         <p class="sub">Short demos recorded in the app.</p>
@@ -270,7 +299,7 @@
       </div>
     </section>
 
-    <section class="light" id="pro">
+    <section class="white" id="pro">
       <div class="wrap">
         <h2>Free and Pro</h2>
         <p class="sub">Everything you need to check waits is free. Pro does the planning and watching for you.</p>
@@ -300,7 +329,7 @@
          - Forecast wording stays "estimates" and links to the breakdown. Never
            quote the 79% here without that link: headliners are 56%.
          ⚠️ Do NOT link #whenitbreaks from here: that section is not live yet. -->
-    <section class="white" id="faq">
+    <section class="light" id="faq">
       <div class="wrap">
         <h2>Questions worth asking</h2>
         <p class="sub">Short, straight answers — including what MagiPulse doesn't do.</p>
@@ -328,7 +357,7 @@
       </div>
     </section>
 
-    <section class="light" id="help">
+    <section class="white" id="help">
       <div class="wrap">
         <h2>Support and privacy</h2>
         <p class="sub">Questions, problems or ideas: the support page has the answers and how to reach us.</p>
