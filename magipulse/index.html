@@ -227,7 +227,42 @@
       </div>
     </section>
 
-    <section class="white" id="forecasts">
+    <!-- Apple Watch. Checked 2026-12-15 against ios-magicpulse (shipped 1.10.x):
+         5 complications (circular, rectangular, tap-to-cycle rectangular, corner,
+         inline); Park Status page; Siri App Shortcuts on the watch = wait time,
+         list waits, best deal / shortest wait, rides down. No compare phrase and
+         no What's Next on the MagiPulse watch. Notifications reach the watch by
+         iOS mirroring (default), not by an app setting. Spoken fallback to the
+         last reading with its age: spokenDeadline 5 s, cache up to 30 min. -->
+    <section class="white" id="watch">
+      <div class="wrap newband-in">
+        <div>
+          <h2>Leave the phone in your pocket.</h2>
+          <p class="sub">A park day usually means unlocking a phone and opening an app dozens of times. With MagiPulse on Apple Watch, the waits are already on your wrist. The watch app is free.</p>
+          <div class="feats">
+            <div class="feat"><h3>Glance</h3><p>The shortest waits sit on the watch face itself, in five complication styles. Raise your wrist and they're there.</p></div>
+            <div class="feat"><h3>Tap</h3><p>One tap on the face switches parks, Magic Kingdom to EPCOT and on, with no editing the face.</p></div>
+            <div class="feat"><h3>Ask</h3><p>Siri answers out loud on the watch and knows ride nicknames. On a weak park signal, it answers from the last reading and says how old it is.</p></div>
+            <div class="feat"><h3>Feel it</h3><p>Reopen alerts and wait-limit alerts you set on your iPhone arrive on your wrist automatically.</p></div>
+          </div>
+          <ul class="asklist" style="margin-top:18px">
+            <li><q>What's the wait time for TRON in MagiPulse?</q><span>Any ride</span></li>
+            <li><q>What's the shortest wait in MagiPulse?</q><span>Best deal now</span></li>
+            <li><q>What rides are down in MagiPulse?</q><span>Rides down</span></li>
+          </ul>
+          <p class="note">End the request with &ldquo;in MagiPulse&rdquo; so Siri knows which app to ask.</p>
+        </div>
+        <figure class="askvid">
+          <div class="vid" data-src="videos/watch.mp4">
+            <img src="videos/watch.jpg" alt="MagiPulse on Apple Watch: park status, best waits and the watch-face complication" width="540" height="960" loading="lazy">
+            <button type="button" aria-label="Play: MagiPulse on Apple Watch"><i><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></i></button>
+          </div>
+          <figcaption>MagiPulse on Apple Watch</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="light" id="forecasts">
       <div class="wrap">
         <h2>How close are the forecasts?</h2>
         <p class="sub">Every ride's wait is forecast hour by hour, by models trained nightly on months of recorded waits and the day's weather. Each forecast is checked against the real wait the next morning.</p>
@@ -268,7 +303,7 @@
       </div>
     </section>
 
-    <section class="light" id="videos">
+    <section class="white" id="videos">
       <div class="wrap">
         <h2>See it in action</h2>
         <p class="sub">Short demos recorded in the app.</p>
@@ -299,7 +334,7 @@
       </div>
     </section>
 
-    <section class="white" id="pro">
+    <section class="light" id="pro">
       <div class="wrap">
         <h2>Free and Pro</h2>
         <p class="sub">Everything you need to check waits is free. Pro does the planning and watching for you.</p>
@@ -329,7 +364,7 @@
          - Forecast wording stays "estimates" and links to the breakdown. Never
            quote the 79% here without that link: headliners are 56%.
          ⚠️ Do NOT link #whenitbreaks from here: that section is not live yet. -->
-    <section class="light" id="faq">
+    <section class="white" id="faq">
       <div class="wrap">
         <h2>Questions worth asking</h2>
         <p class="sub">Short, straight answers — including what MagiPulse doesn't do.</p>
@@ -357,7 +392,7 @@
       </div>
     </section>
 
-    <section class="white" id="help">
+    <section class="light" id="help">
       <div class="wrap">
         <h2>Support and privacy</h2>
         <p class="sub">Questions, problems or ideas: the support page has the answers and how to reach us.</p>
