@@ -371,3 +371,12 @@ footer a { color: var(--on-dark-2); }
 @media (max-width: 760px) { .newband-in { grid-template-columns: 1fr; } }
 .mc .newband { background: linear-gradient(180deg, #fff3d6 0%, var(--soft) 100%); }
 .newband .wrap > .sub { max-width: 40em; }
+
+/* MagiPulse watch faces strip */
+.faces-h { margin: 40px 0 16px; font-size: 1.2rem; color: var(--ink); }
+.faces { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.faces figure { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+.faces img { width: 100%; max-width: 230px; height: auto; display: block; background: #000; border-radius: 22%/18%; padding: 6px; box-shadow: 0 0 0 7px #26262b, 0 10px 24px rgba(0,0,0,.18); margin: 8px auto 6px; }
+.faces figcaption { font-size: .96rem; text-align: center; }
+.faces figcaption b { display: block; color: var(--ink); font-size: 1.02rem; margin-bottom: 2px; }
+@media (max-width: 720px) { .faces { grid-template-columns: 1fr; } .faces img { max-width: 200px; } }
