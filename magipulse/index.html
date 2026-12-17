@@ -233,7 +233,12 @@
          list waits, best deal / shortest wait, rides down. No compare phrase and
          no What's Next on the MagiPulse watch. Notifications reach the watch by
          iOS mirroring (default), not by an app setting. Spoken fallback to the
-         last reading with its age: spokenDeadline 5 s, cache up to 30 min. -->
+         last reading with its age: spokenDeadline 5 s, cache up to 30 min.
+         2026-12-16 field tests (builds 12-18): the two full questions below
+         reach MagiPulse on the watch (logged, under 1 s). Shorter phrasings
+         ("look up a ride…") were often answered by Siri itself from the web,
+         so only full questions are shown here. Add "Look up a ride" (tap list,
+         build 19) to this section once that build is released. -->
     <section class="white" id="watch">
       <div class="wrap newband-in">
         <div>
@@ -242,15 +247,15 @@
           <div class="feats">
             <div class="feat"><h3>Glance</h3><p>The best waits sit on the watch face itself, in five complication styles. Raise your wrist and they're there.</p></div>
             <div class="feat"><h3>Tap</h3><p>One tap on the face switches parks, Magic Kingdom to EPCOT and on, with no editing the face.</p></div>
-            <div class="feat"><h3>Ask</h3><p>Siri answers out loud on the watch and knows ride nicknames. On a weak park signal, it answers from the last reading and says how old it is.</p></div>
+            <div class="feat"><h3>Ask</h3><p>Ask Siri the whole question and the answer comes back out loud on the watch. On a weak park signal, it answers from the last reading and says how old it is.</p></div>
             <div class="feat"><h3>Feel it</h3><p>Reopen alerts and wait-limit alerts you set on your iPhone arrive on your wrist automatically.</p></div>
           </div>
           <ul class="asklist" style="margin-top:18px">
             <li><q>What's the wait time for TRON in MagiPulse?</q><span>Any ride</span></li>
-            <li><q>What's the shortest wait in MagiPulse?</q><span>Best deal now</span></li>
+            <li><q>What are the wait times in MagiPulse?</q><span>Shortest and longest now</span></li>
             <li><q>What rides are down in MagiPulse?</q><span>Rides down</span></li>
           </ul>
-          <p class="note">End the request with &ldquo;in MagiPulse&rdquo; so Siri knows which app to ask.</p>
+          <p class="note">Ask the full question and end it with &ldquo;in MagiPulse&rdquo; so Siri knows which app to ask.</p>
         </div>
         <figure class="askvid">
           <div class="vid" data-src="videos/watch.mp4">
